@@ -83,7 +83,7 @@ class My_App(QtWidgets.QMainWindow):
         grayframe = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         kp_grayframe, desc_grayframe = self.sift.detectAndCompute(grayframe, None)
 
-        # Match descriptors between template and webcam using FLANN KNN
+        # Match descriptors between template and webcam using FLANN KNN (finds the closest descriptor matches)
         matches = self.flann.knnMatch(self.desc_image, desc_grayframe, k=2)
 
         # Keeps only good matches
